@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   PASTEL PALETTE + GEOMETRIC DESIGN SYSTEM
+   Helen Cross · Portfolio
+───────────────────────────────────────────── */
+:root {
+  /* Pastel palette */
+  --cream:    #FAF8F5;
+  --rose:     #F5B8C4;
+  --rose-dim: #EEA0B0;
+  --lavender: #D4C5E8;
+  --mint:     #BCE8D4;
+  --peach:    #F5D9BC;
+  --sky:      #BCE0F5;
+  --lilac:    #E8BCEE;
+
+  /* Text */
+  --ink:      #26232E;
+  --ink-mid:  #6E6A7A;
+  --ink-soft: #A8A4B4;
+
+  /* Grid lines */
+  --grid:       rgba(110, 106, 122, 0.12);
+  --grid-bold:  rgba(110, 106, 122, 0.30);
+  --grid-accent:rgba(245, 184, 196, 0.55);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* ── Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-funnel), 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Global geometric grid overlay ─────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    /* vertical lines every 80px */
+    repeating-linear-gradient(
+      90deg,
+      var(--grid) 0px, var(--grid) 1px,
+      transparent 1px, transparent 80px
+    ),
+    /* horizontal lines every 80px */
+    repeating-linear-gradient(
+      0deg,
+      var(--grid) 0px, var(--grid) 1px,
+      transparent 1px, transparent 80px
+    );
+}
+
+/* ── Section ruler marks ────────────────────── */
+.geo-section {
+  position: relative;
+  overflow: visible;
+}
+
+/* Left vertical accent bar */
+.geo-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--grid-accent), transparent);
+  pointer-events: none;
+}
+
+/* ── Corner bracket helper ──────────────────── */
+.bracket {
+  position: relative;
+}
+.bracket::before,
+.bracket::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.bracket::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--rose-dim);
+  border-left: 2px solid var(--rose-dim);
+}
+.bracket::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--rose-dim);
+  border-right: 2px solid var(--rose-dim);
+}
+
+.bracket-lavender::before,
+.bracket-lavender::after {
+  border-color: #B3A0D4;
+}
+.bracket-mint::before,
+.bracket-mint::after {
+  border-color: #7ACCA4;
+}
+.bracket-sky::before,
+.bracket-sky::after {
+  border-color: #7ABEE0;
+}
+
+/* ── Cross-hair marker ──────────────────────── */
+.crosshair {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--rose-dim);
+  opacity: 0.6;
+}
+.crosshair::before { width: 1px; height: 100%; }
+.crosshair::after  { width: 100%; height: 1px; }
+
+/* ── Section divider lines with label ──────── */
+.geo-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+.geo-divider::before,
+.geo-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--grid-bold);
+}
+
+/* ── Ruler ticks ────────────────────────────── */
+.ruler-left {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid-bold);
+  pointer-events: none;
+}
+.ruler-left::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--grid-bold);
+}
+
+/* ── Floating label tag ─────────────────────── */
+.geo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  padding: 4px 10px;
+  border: 1px solid var(--grid-bold);
+  position: relative;
+}
+.geo-tag::before {
+  content: '+';
+  font-size: 0.75rem;
+  color: var(--rose-dim);
+}
+
+/* ── Card with geometric borders ───────────── */
+.geo-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--grid-bold);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.geo-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--rose);
+}
+
+/* ── Horizontal guide line ──────────────────── */
+.h-guide {
+  width: 100%;
+  height: 1px;
+  background: var(--grid-bold);
+  position: relative;
+}
+.h-guide-accent {
+  background: var(--grid-accent);
+  height: 2px;
+}
+
+/* ── Vertical guide ─────────────────────────── */
+.v-guide {
+  width: 1px;
+  background: var(--grid-bold);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* ── Skill pill ─────────────────────────────── */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border: 1px solid;
+  position: relative;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: default;
+}
+.skill-pill::before {
+  content: '─';
+  font-size: 0.6rem;
+  opacity: 0.5;
+}
+
+/* ── Navigation ─────────────────────────────── */
+nav a {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rose-dim);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+nav a:hover { color: var(--ink); }
+nav a:hover::after { transform: scaleX(1); }
+
+/* ── Coordinate label ───────────────────────── */
+.coord {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scanLine {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.fade-in-up { animation: fadeInUp 0.6s ease both; }
+.fade-in-up-1 { animation: fadeInUp 0.6s 0.1s ease both; }
+.fade-in-up-2 { animation: fadeInUp 0.6s 0.2s ease both; }
+.fade-in-up-3 { animation: fadeInUp 0.6s 0.3s ease both; }
+.fade-in-up-4 { animation: fadeInUp 0.6s 0.4s ease both; }
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 3px; }
+
+/* ════════════════════════════════════════════
+   RESPONSIVE LAYOUT
+   ════════════════════════════════════════════ */
+
+/* ── Shared section padding ─────────────────── */
+.section-pad { padding: 120px 48px; }
+
+/* ── Hero photo circle (always defined so next/image fill works) ── */
+.hero-photo-circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px var(--grid-bold), 0 0 0 14px rgba(245,184,196,0.2);
+  position: relative;
+}
+
+/* ── Hero ───────────────────────────────────── */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 0;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 80px;
+  position: relative;
+  z-index: 1;
+}
+.hero-photo-wrap {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  justify-self: center;
+}
+.hero-photo-mobile { display: none; }
+
+/* ── Nav links ──────────────────────────────── */
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-coord { display: block; }
+
+/* ── About grid ─────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── Skills grid ────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+/* ── Projects grid ──────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* ── Contact grid ───────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ════════════════════════════════════════════
+   MOBILE  ≤ 768px
+   ════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Section padding */
+  .section-pad { padding: 80px 20px; }
+
+  /* Hero section padding */
+  #inicio { padding: 0 20px !important; }
+
+  /* Hero */
+  .hero-layout {
+    grid-template-columns: 1fr;
+    padding-top: 100px;
+    gap: 32px;
+  }
+  .hero-photo-wrap { display: none; }          /* hide desktop absolute photo */
+  .hero-photo-mobile {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  /* .hero-photo-circle base already defined above */
+
+  /* Nav */
+  .nav-links { display: none; }
+  .nav-coord  { display: none; }
+
+  /* About */
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  /* Skills */
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Projects */
+  .projects-grid { grid-template-columns: 1fr; }
+
+  /* Contact */
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  /* Misc */
+  .geo-section::before { display: none; }
+  .v-guide { display: none; }
+}
